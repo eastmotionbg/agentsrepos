@@ -1,0 +1,45 @@
+{
+  "name": "agentsrepos-cli",
+  "version": "0.1.0",
+  "description": "CLI tool for AgentsRepos — the GitHub for AI Agents",
+  "bin": {
+    "agentsrepos": "./index.js"
+  },
+  "dependencies": {
+    "commander": "^12.0.0",
+    "yaml": "^2.5.0",
+    "inquirer": "^12.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "author": "AgentsRepos <admin@agentsrepos.com>",
+  "license": "MIT",
+  "keywords": [
+    "ai",
+    "agent",
+    "agents",
+    "cli",
+    "registry",
+    "openclaw",
+    "langchain",
+    "crewai",
+    "autogen",
+    "publish",
+    "discover",
+    "fork",
+    "sandbox"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/agentsrepos/agentsrepos-cli.git"
+  },
+  "homepage": "https://agentsrepos.com",
+  "bugs": {
+    "url": "https://github.com/agentsrepos/agentsrepos-cli/issues"
+  },
+  "files": [
+    "index.js",
+    "README.md"
+  ]
+}

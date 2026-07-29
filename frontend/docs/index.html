@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentation — AgentsRepos</title>
+  <meta name="description" content="Complete documentation for AgentsRepos — the GitHub for AI Agents">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0d1117; --bg-card: #161b22; --bg-hover: #1c2330;
+      --border: #30363d; --text: #e6edf3; --text-muted: #7d8590;
+      --accent: #58a6ff; --purple: #bc8cff; --green: #3fb950;
+      --orange: #ffa657; --yellow: #d29922;
+      --radius: 8px;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.7;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      background: var(--bg); padding: 2px 6px; border-radius: 4px;
+      font-family: 'Monaco', 'Menlo', monospace; font-size: 0.9em;
+      border: 1px solid var(--border);
+    }
+    pre {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px; overflow-x: auto;
+      font-size: 0.85rem; line-height: 1.5;
+    }
+    pre code { background: none; border: none; padding: 0; }
+
+    /* Header */
+    header {
+      background: var(--bg-card); border-bottom: 1px solid var(--border);
+      padding: 12px 24px; position: sticky; top: 0; z-index: 100;
+    }
+    .header-inner {
+      max-width: 1400px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo { font-size: 1.3rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .logo .grad {
+      background: linear-gradient(135deg, var(--accent), var(--purple));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .nav-links { display: flex; gap: 16px; align-items: center; }
+    .nav-links a { color: var(--text-muted); font-size: 0.9rem; }
+
+    /* Layout */
+    .docs-layout {
+      display: grid; grid-template-columns: 260px 1fr; gap: 0;
+      max-width: 1400px; margin: 0 auto; min-height: calc(100vh - 50px);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      border-right: 1px solid var(--border); padding: 24px 16px;
+      position: sticky; top: 50px; height: calc(100vh - 50px); overflow-y: auto;
+    }
+    .sidebar h3 {
+      font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted);
+      letter-spacing: 0.5px; margin: 20px 0 8px; padding: 0 8px;
+    }
+    .sidebar h3:first-child { margin-top: 0; }
+    .sidebar a {
+      display: block; padding: 6px 8px; border-radius: 6px;
+      color: var(--text-muted); font-size: 0.9rem;
+    }
+    .sidebar a:hover { background: var(--bg-hover); color: var(--text); }
+    .sidebar a.active { background: rgba(88,166,255,0.1); color: var(--accent); font-weight: 600; }
+
+    /* Content */
+    .content { padding: 40px 48px; max-width: 900px; }
+    .content h1 { font-size: 2rem; margin-bottom: 8px; }
+    .content h2 { font-size: 1.4rem; margin: 32px 0 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .content h3 { font-size: 1.1rem; margin: 24px 0 8px; }
+    .content p { margin-bottom: 12px; color: var(--text); }
+    .content ul, .content ol { margin: 8px 0 16px 24px; }
+    .content li { margin-bottom: 6px; }
+    .content blockquote {
+      border-left: 4px solid var(--accent); padding: 12px 16px;
+      background: var(--bg-card); border-radius: 0 8px 8px 0; margin: 16px 0;
+    }
+    .content table {
+      width: 100%; border-collapse: collapse; margin: 16px 0;
+    }
+    .content th, .content td {
+      border: 1px solid var(--border); padding: 8px 12px; text-align: left;
+    }
+    .content th { background: var(--bg-card); font-weight: 600; }
+    .content img { max-width: 100%; border-radius: var(--radius); }
+
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 12px;
+      font-size: 0.75rem; font-weight: 600;
+    }
+    .badge-get { background: rgba(63,185,80,0.15); color: var(--green); }
+    .badge-post { background: rgba(88,166,255,0.15); color: var(--accent); }
+    .badge-put { background: rgba(255,166,87,0.15); color: var(--orange); }
+    .badge-del { background: rgba(248,81,73,0.15); color: #f85149; }
+
+    .callout {
+      border-left: 4px solid var(--yellow); padding: 12px 16px;
+      background: rgba(210,153,34,0.05); border-radius: 0 8px 8px 0; margin: 16px 0;
+    }
+    .callout-tip {
+      border-left-color: var(--green);
+      background: rgba(63,185,80,0.05);
+    }
+
+    @media (max-width: 900px) {
+      .docs-layout { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="/" class="logo">
+      <span>🤖</span>
+      <span class="grad">AgentsRepos</span>
+      <span style="color:var(--text-muted);font-weight:400;font-size:0.9rem;">/ Docs</span>
+    </a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/api/docs">API Reference</a>
+      <a href="https://github.com/agentsrepos">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<div class="docs-layout">
+  <!-- Sidebar -->
+  <nav class="sidebar" id="sidebar">
+    <h3>Getting Started</h3>
+    <a href="#introduction" class="active">Introduction</a>
+    <a href="#quickstart">Quick Start</a>
+    <a href="#installation">Installation</a>
+
+    <h3>Core Concepts</h3>
+    <a href="#what-is-agentsrepos">What is AgentsRepos?</a>
+    <a href="#agent-manifest">Agent Manifest</a>
+    <a href="#runtimes">Runtimes</a>
+    <a href="#sandbox">Sandbox Execution</a>
+
+    <h3>Guides</h3>
+    <a href="#publish-agent">Publishing an Agent</a>
+    <a href="#install-agent">Installing an Agent</a>
+    <a href="#run-agent">Running an Agent</a>
+    <a href="#fork-agent">Forking an Agent</a>
+    <a href="#auth">Authentication</a>
+
+    <h3>CLI Reference</h3>
+    <a href="#cli-overview">CLI Overview</a>
+    <a href="#cli-commands">All Commands</a>
+
+    <h3>API Reference</h3>
+    <a href="#api-overview">REST API Overview</a>
+    <a href="#api-auth">Authentication</a>
+    <a href="#api-agents">Agents Endpoints</a>
+    <a href="#api-users">Users Endpoints</a>
+    <a href="#api-run">Sandbox Run</a>
+
+    <h3>Resources</h3>
+    <a href="#faq">FAQ</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#community">Community</a>
+  </nav>
+
+  <!-- Content -->
+  <div class="content" id="doc-content">
+    <!-- Content injected by JS -->
+  </div>
+</div>
+
+<script src="./docs-content.js?v=2"></script>
+<script src="./docs-router.js?v=2"></script>
+
+</body>
+</html>

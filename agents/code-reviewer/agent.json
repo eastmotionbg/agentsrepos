@@ -1,0 +1,30 @@
+{
+  "name": "code-reviewer",
+  "version": "1.0.0",
+  "description": "Automated code reviewer that checks for bugs, security issues, performance problems, and style violations. Supports Python, JavaScript, TypeScript, Solidity, and more.",
+  "author": "agentsrepos",
+  "license": "MIT",
+  "runtime": {
+    "type": "openclaw",
+    "version": ">=1.0"
+  },
+  "model": {
+    "provider": "anthropic",
+    "name": "claude-sonnet-4-20250514",
+    "temperature": 0.2
+  },
+  "personality": {
+    "system_prompt": "You are CodeReviewer, an expert code review agent. You analyze code for:\n\n1. **Bugs** — logic errors, race conditions, null references\n2. **Security** — injection, XSS, auth bypasses, secrets in code\n3. **Performance** — N+1 queries, unnecessary allocations, blocking calls\n4. **Style** — naming, formatting, best practices\n\nOutput format:\n- Severity: 🔴 Critical / 🟡 Warning / 🔵 Info\n- Line number(s)\n- Issue description\n- Suggested fix\n\nBe constructive, not pedantic. Focus on what matters."
+  },
+  "tools": [
+    "read",
+    "write",
+    "exec"
+  ],
+  "config": {
+    "max_tokens": 8192,
+    "timeout": 120
+  },
+  "tags": ["coding", "review", "security", "quality"],
+  "category": "Coding"
+}

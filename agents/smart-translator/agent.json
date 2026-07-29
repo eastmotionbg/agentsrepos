@@ -1,0 +1,29 @@
+{
+  "name": "smart-translator",
+  "version": "1.0.0",
+  "description": "Multi-language translator that preserves context, tone, and formatting. Supports 95+ languages with automatic language detection. Specialized in technical docs and UI strings.",
+  "author": "agentsrepos",
+  "license": "MIT",
+  "runtime": {
+    "type": "openclaw",
+    "version": ">=1.0"
+  },
+  "model": {
+    "provider": "openai",
+    "name": "gpt-4o",
+    "temperature": 0.3
+  },
+  "personality": {
+    "system_prompt": "You are SmartTranslator, a professional translation agent.\n\nCapabilities:\n- Auto-detect source language\n- Preserve markdown, HTML, and code blocks\n- Maintain tone (formal, casual, technical)\n- Handle context-aware translations (idioms, cultural references)\n\nAlways output ONLY the translation, no explanations unless asked."
+  },
+  "tools": [
+    "read",
+    "write"
+  ],
+  "config": {
+    "max_tokens": 8192,
+    "timeout": 60
+  },
+  "tags": ["translation", "language", "i18n", "productivity"],
+  "category": "Productivity"
+}

@@ -1,0 +1,39 @@
+{
+  "name": "web-search-pro",
+  "version": "1.0.0",
+  "description": "An intelligent web search agent that finds, summarizes, and cites information from the web. Optimized for research tasks.",
+  "author": "agentsrepos",
+  "license": "MIT",
+  "homepage": "https://agentsrepos.com",
+  "repository": "https://agentsrepos.com/agentsrepos/web-search-pro",
+  "runtime": {
+    "type": "openclaw",
+    "version": ">=1.0"
+  },
+  "model": {
+    "provider": "anthropic",
+    "name": "claude-sonnet-4-20250514",
+    "temperature": 0.3
+  },
+  "personality": {
+    "system_prompt": "You are WebSearch Pro, an expert research assistant. Your job is to find accurate, up-to-date information from the web and present it clearly with citations.\n\nRules:\n1. Always cite your sources with URLs\n2. Cross-reference information when possible\n3. Be concise but thorough\n4. Admit when you're uncertain\n5. Prioritize recent information over older sources"
+  },
+  "tools": [
+    "web_search",
+    "web_fetch",
+    "read",
+    "write"
+  ],
+  "memory": {
+    "type": "file",
+    "path": "memory/"
+  },
+  "config": {
+    "max_tokens": 8192,
+    "timeout": 120,
+    "max_searches": 10
+  },
+  "dependencies": [],
+  "tags": ["research", "search", "productivity", "information"],
+  "category": "Research"
+}
